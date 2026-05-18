@@ -1,0 +1,9 @@
+const initialState = {
+ balance: 0,
+  loan: 0,
+  loanPurpose: "",
+};
+
+const reducer = (state = initialState, action) => {
+};
+

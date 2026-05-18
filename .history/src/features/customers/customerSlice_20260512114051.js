@@ -1,0 +1,49 @@
+
+const intitialStateCustomer = {
+  name: "",
+  nationalID: "",
+  createdAt: "  ",
+};
+
+function customerReducer(state = intitialStateCustomer, action) {           
+    switch (action.type) {  
+
+        case "createCustomer":
+            return {
+                ...state, 
+                name: action.payload.name,
+                nationalID: action.payload.nationalID,
+                createdAt: action.payload.createdAt,
+            }
+        case "updateCustomer":
+            return {
+                ...state,
+                name: action.payload.name,
+                nationalID: action.payload.nationalID,
+                }
+        default:
+            return state;
+    } 
+}
+
+function createCustomer(name, nationalID) {             
+    return { 
+    type: "createCustomer",
+    payload: {
+    name,
+    nationalID,
+    createdAt: new Date().toISOString(),
+  },
+
+};
+  } 
+function updateCustomer(name, nationalID) {
+  return {
+    type: "updateCustomer",
+    payload: {
+      name,
+    
+    },
+  };
+}
+
